@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Collaborative Canvas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div id="toolbar">
+            <div class="tool-group">
+                <label>Color</label>
+                <input type="color" id="colorPicker" value="#00ffff">
+            </div>
+            
+            <div class="tool-group">
+                <label>Size</label>
+                <input type="range" id="widthPicker" min="1" max="20" value="5">
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="tool-group">
+                <button id="undoBtn" class="secondary-btn">
+                    <span class="icon">↶</span> Undo
+                </button>
+            </div>
+            
+            <div class="tool-group">
+                <button id="brushBtn" class="tool-btn active">🖌️ Brush</button>
+                <button id="eraserBtn" class="tool-btn">🧽 Eraser</button>
+            </div>
+
+
+            <div class="status-badge">
+                <div class="dot"></div>
+                <span id="status">Online: 1</span>
+            </div>
+        </div>
+        
+        <canvas id="paintCanvas"></canvas>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    
+    <script src="canvas.js"></script>
+</body>
+</html>

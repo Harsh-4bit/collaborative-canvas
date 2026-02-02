@@ -1,0 +1,64 @@
+:root {
+    --primary-accent: white;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Stops the page from bouncing */
+    background-color: #1a1a1a;
+}
+
+.app-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* The Canvas - Fullscreen and behind the toolbar */
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: #111111;
+    cursor: crosshair;
+    z-index: 1; 
+}
+
+/* The Toolbar - Floating on top */
+#toolbar {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10; /* Ensures it stays above the canvas */
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 25px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    color: white;
+}
+
+.tool-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.tool-btn.active {
+    background: var(--primary-accent);
+    border-color: var(--primary-accent);
+}
+
+
+/* ... keep your other tool-group, button, and badge CSS from before ... */
